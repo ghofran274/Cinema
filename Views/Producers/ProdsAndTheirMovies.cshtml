@@ -1,0 +1,41 @@
+﻿@model IEnumerable<CinemaManager_Ghofrane.Models.Cinema.Producer>
+
+@{
+    ViewData["Title"] = "Producers And Their Movies";
+}
+
+<h1>Producers And Their Movies</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Producer Name</th>
+            <th>Nationality</th>
+            <th>Movies (Title + Genre)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Nationality</td>
+                <td>
+                    @if (item.Movies != null && item.Movies.Any())
+                    {
+                        <ul>
+                            @foreach (var movie in item.Movies)
+                            {
+                                <li>@movie.Title (@movie.Genre)</li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <em>No movies found</em>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

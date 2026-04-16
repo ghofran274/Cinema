@@ -1,0 +1,9 @@
+﻿@using (Html.BeginForm("SearchByTitle", "Movies", FormMethod.Get))
+{
+    <p>
+        Title:
+        @Html.TextBox("Critere")
+
+        <input type="submit" value="Search" />
+    </p>
+}

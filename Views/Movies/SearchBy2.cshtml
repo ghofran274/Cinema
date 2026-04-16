@@ -1,0 +1,14 @@
+﻿@model IEnumerable<CinemaManager_Ghofrane.Models.Cinema.Movie>
+
+@using (Html.BeginForm())
+{
+    <p>
+        Genre:
+        @Html.DropDownList("genre", (SelectList)ViewBag.Genres, "All")
+
+        Title:
+        @Html.TextBox("title")
+
+        <input type="submit" value="Find" />
+    </p>
+}
